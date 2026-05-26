@@ -1,0 +1,20 @@
+# Ignore large zip file
+AegisCore.zip
+
+# Maven build outputs
+AegisCore/target/
+**/target/
+*.class
+
+# IDE configurations
+AegisCore/.settings/
+AegisCore/.classpath
+AegisCore/.project
+AegisCore/.idea/
+AegisCore/.vscode/
+.idea/
+.vscode/
+
+# OS generated files
+Thumbs.db
+Desktop.ini

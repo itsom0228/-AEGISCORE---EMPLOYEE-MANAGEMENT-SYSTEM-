@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisCore Workflow Comparison - Traditional vs Enterprise Modern</title>
+    <meta name="description" content="An interactive high-fidelity comparison between traditional, fragmented manual HR processes and the AegisCore enterprise operations management workflow.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Color Tokens - Curated HSL Palette */
+            --bg-base: hsl(222, 25%, 6%);
+            --bg-surface: hsl(222, 20%, 10%);
+            --bg-card: hsla(222, 20%, 14%, 0.7);
+            --bg-card-hover: hsla(222, 20%, 18%, 0.9);
+            
+            --border-glow: hsla(0, 0%, 100%, 0.06);
+            --border-glow-active: hsla(250, 80%, 65%, 0.3);
+            
+            --color-text-primary: hsl(0, 0%, 96%);
+            --color-text-secondary: hsl(220, 15%, 70%);
+            --color-text-muted: hsl(220, 10%, 50%);
+            
+            /* Theme Highlights */
+            --primary: hsl(250, 80%, 65%);
+            --primary-glow: hsla(250, 80%, 65%, 0.35);
+            --secondary: hsl(190, 90%, 50%);
+            --secondary-glow: hsla(190, 90%, 50%, 0.35);
+            
+            --accent-danger: hsl(0, 85%, 60%);
+            --accent-danger-glow: hsla(0, 85%, 60%, 0.25);
+            --accent-success: hsl(145, 80%, 45%);
+            --accent-success-glow: hsla(145, 80%, 45%, 0.25);
+            
+            /* Transitions */
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Basic Reset & Layout */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--color-text-primary);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, hsla(250, 80%, 65%, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, hsla(190, 90%, 50%, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Header section */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s var(--transition-smooth);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            background: hsla(250, 80%, 65%, 0.1);
+            border: 1px solid hsla(250, 80%, 65%, 0.2);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--color-text-primary) 30%, hsl(220, 15%, 85%) 60%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--color-text-secondary);
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Interactive Mode Selector Slider */
+        .mode-selector {
+            display: flex;
+            background: hsl(222, 20%, 8%);
+            padding: 6px;
+            border-radius: 16px;
+            border: 1px solid var(--border-glow);
+            width: fit-content;
+            margin: 0 auto 40px auto;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 8px 30px hsla(0, 0%, 0%, 0.4);
+            animation: fadeInUp 0.8s var(--transition-smooth) 0.1s both;
+        }
+
+        .mode-btn {
+            padding: 12px 28px;
+            border-radius: 12px;
+            border: none;
+            background: transparent;
+            color: var(--color-text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .mode-btn.active {
+            color: var(--color-text-primary);
+        }
+
+        .selector-slider {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            height: calc(100% - 12px);
+            border-radius: 12px;
+            transition: var(--transition-bounce);
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .selector-slider.traditional {
+            width: 220px;
+            background: linear-gradient(135deg, hsl(15, 80%, 55%), hsl(0, 80%, 55%));
+            transform: translateX(0);
+            box-shadow: 0 4px 20px var(--accent-danger-glow);
+        }
+
+        .selector-slider.aegiscore {
+            width: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transform: translateX(220px);
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        /* View Panels Container */
+        .panels-wrapper {
+            position: relative;
+            min-height: 580px;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s var(--transition-smooth) 0.2s both;
+        }
+
+        .panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 32px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
+            transform: translateY(20px) scale(0.98);
+        }
+
+        .panel.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            position: relative;
+        }
+
+        /* Flow Cards Styling */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .flow-node {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            gap: 20px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .flow-node::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            padding: 1px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .panel.traditional-panel .flow-node:hover {
+            border-color: hsla(15, 80%, 55%, 0.3);
+            transform: translateX(4px);
+            background: hsla(222, 20%, 16%, 0.8);
+            box-shadow: 0 10px 30px rgba(255, 69, 0, 0.05);
+        }
+
+        .panel.aegiscore-panel .flow-node:hover {
+            border-color: var(--border-glow-active);
+            transform: translateX(4px);
+            background: hsla(222, 20%, 16%, 0.8);
+            box-shadow: 0 10px 30px var(--primary-glow);
+        }
+
+        /* Connectors between flow nodes */
+        .flow-node:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            bottom: -22px;
+            left: 42px;
+            width: 2px;
+            height: 22px;
+            background: var(--border-glow);
+        }
+
+        .panel.aegiscore-panel .flow-node:not(:last-child)::after {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            opacity: 0.5;
+        }
+
+        .node-icon-wrapper {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.4rem;
+            font-weight: bold;
+            box-shadow: inset 0 2px 5px rgba(255,255,255,0.1);
+        }
+
+        .traditional-panel .node-icon-wrapper {
+            background: hsla(15, 80%, 55%, 0.1);
+            border: 1px solid hsla(15, 80%, 55%, 0.25);
+            color: hsl(15, 80%, 60%);
+        }
+
+        .aegiscore-panel .node-icon-wrapper {
+            background: hsla(250, 80%, 65%, 0.1);
+            border: 1px solid hsla(250, 80%, 65%, 0.25);
+            color: var(--primary);
+            background-image: linear-gradient(135deg, hsla(250, 80%, 65%, 0.1), hsla(190, 90%, 50%, 0.1));
+        }
+
+        .node-content {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .node-content h3 {
+            font-size: 1.15rem;
+            color: var(--color-text-primary);
+        }
+
+        .node-content p {
+            color: var(--color-text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .tech-pill {
+            display: inline-flex;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 8px;
+            width: fit-content;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .traditional-panel .tech-pill {
+            background: hsla(15, 80%, 55%, 0.08);
+            border: 1px solid hsla(15, 80%, 55%, 0.15);
+            color: hsl(15, 80%, 65%);
+        }
+
+        .aegiscore-panel .tech-pill {
+            background: hsla(190, 90%, 50%, 0.08);
+            border: 1px solid hsla(190, 90%, 50%, 0.15);
+            color: var(--secondary);
+        }
+
+        /* Sidebar info panels */
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 36px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -20%;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .traditional-panel .info-card::before {
+            background: hsl(15, 80%, 55%);
+        }
+
+        .aegiscore-panel .info-card::before {
+            background: var(--primary);
+        }
+
+        .info-card-header {
+            margin-bottom: 24px;
+        }
+
+        .info-card-header h2 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card-header p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .metric-box {
+            background: hsla(0, 0%, 100%, 0.03);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .metric-box:hover {
+            background: hsla(0, 0%, 100%, 0.05);
+            border-color: hsla(0, 0%, 100%, 0.1);
+        }
+
+        .metric-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .traditional-panel .metric-val {
+            color: var(--accent-danger);
+        }
+
+        .aegiscore-panel .metric-val {
+            color: var(--accent-success);
+        }
+
+        .metric-lbl {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        /* Interactive Geofence widget in AegisCore Panel */
+        .geofence-widget {
+            border: 1px solid var(--border-glow);
+            background: hsla(222, 20%, 6%, 0.6);
+            border-radius: 18px;
+            padding: 20px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .geofence-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .geofence-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-success);
+            box-shadow: 0 0 10px var(--accent-success);
+            animation: pulse 2s infinite;
+        }
+
+        .map-simulator {
+            height: 120px;
+            background: 
+                radial-gradient(circle at 50% 50%, hsla(190, 90%, 50%, 0.1) 0%, hsla(190, 90%, 50%, 0.02) 40%, transparent 60%),
+                repeating-linear-gradient(rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 20px),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 20px),
+                hsl(222, 20%, 4%);
+            border: 1px dashed var(--border-glow);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sim-office {
+            width: 14px;
+            height: 14px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            z-index: 3;
+            box-shadow: 0 0 15px var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sim-radius {
+            width: 70px;
+            height: 70px;
+            border: 1.5px dashed var(--secondary);
+            background: hsla(190, 90%, 50%, 0.05);
+            border-radius: 50%;
+            position: absolute;
+            z-index: 2;
+            animation: rotateRadius 20s linear infinite;
+        }
+
+        .sim-user {
+            width: 10px;
+            height: 10px;
+            background: var(--color-text-primary);
+            border-radius: 50%;
+            position: absolute;
+            z-index: 4;
+            transition: top 0.6s cubic-bezier(0.16, 1, 0.3, 1), left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 10px #fff;
+        }
+
+        .slider-control {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .slider-control span {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: hsl(222, 20%, 15%);
+            outline: none;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+            transition: transform 0.1s;
+        }
+
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .status-badge-sim {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            transition: var(--transition-smooth);
+        }
+
+        .status-badge-sim.success {
+            background: hsla(145, 80%, 45%, 0.12);
+            border: 1px solid hsla(145, 80%, 45%, 0.25);
+            color: var(--accent-success);
+        }
+
+        .status-badge-sim.fail {
+            background: hsla(0, 85%, 60%, 0.12);
+            border: 1px solid hsla(0, 85%, 60%, 0.25);
+            color: var(--accent-danger);
+        }
+
+        /* Comparison Matrix Table Section */
+        .matrix-section {
+            margin-top: 80px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 28px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            animation: fadeInUp 0.8s var(--transition-smooth) 0.3s both;
+        }
+
+        .matrix-section h2 {
+            font-size: 2rem;
+            margin-bottom: 28px;
+            text-align: center;
+            background: linear-gradient(135deg, #fff 40%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .matrix-table th {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 18px 20px;
+            color: var(--color-text-primary);
+            border-bottom: 2px solid var(--border-glow);
+        }
+
+        .matrix-table td {
+            padding: 20px;
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            border-bottom: 1px solid var(--border-glow);
+            line-height: 1.5;
+            transition: var(--transition-smooth);
+        }
+
+        .matrix-table tr:hover td {
+            background: hsla(0, 0%, 100%, 0.02);
+            color: var(--color-text-primary);
+        }
+
+        .matrix-table td strong {
+            color: var(--color-text-primary);
+            font-weight: 600;
+        }
+
+        .check-icon {
+            color: var(--accent-success);
+            font-weight: bold;
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .cross-icon {
+            color: var(--accent-danger);
+            font-weight: bold;
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        /* Footer Section */
+        footer {
+            margin-top: 80px;
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-glow);
+            padding: 40px 0 20px 0;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        footer a:hover {
+            color: var(--secondary);
+            text-shadow: 0 0 8px var(--secondary-glow);
+        }
+
+        /* Custom Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 8px rgba(46, 213, 115, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(46, 213, 115, 0);
+            }
+        }
+
+        @keyframes rotateRadius {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .panel {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .info-card {
+                height: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .matrix-table {
+                display: block;
+                overflow-x: auto;
+            }
+            .matrix-section {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Badge and Main Header -->
+        <header>
+            <div class="badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Operational Comparison
+            </div>
+            <h1>AegisCore Architecture Insights</h1>
+            <p>Compare clunky manual administrative mechanisms against the unified, secure, geofenced AegisCore architecture model designed for seamless corporate operations.</p>
+        </header>
+
+        <!-- Toggle Switch -->
+        <div class="mode-selector" id="modeSelector">
+            <div class="selector-slider traditional" id="selectorSlider"></div>
+            <button class="mode-btn active" id="btnTraditional" onclick="switchMode('traditional')">
+                Traditional Workflow
+            </button>
+            <button class="mode-btn" id="btnAegisCore" onclick="switchMode('aegiscore')">
+                AegisCore Workflow
+            </button>
+        </div>
+
+        <!-- Panels Section -->
+        <div class="panels-wrapper">
+            
+            <!-- PANEL 1: TRADITIONAL -->
+            <div class="panel active traditional-panel" id="panelTraditional">
+                <!-- Left: Flow Nodes -->
+                <div class="flow-container">
+                    <div class="flow-node">
+                        <div class="node-icon-wrapper">1</div>
+                        <div class="node-content">
+                            <h3>Vulnerable Attendance Logging</h3>
+                            <p>Employees punch check-ins on physical ledger registers or simple swipe-card systems. Easy to manipulate, enabling time theft and unchecked proxy check-ins (buddy-punching) from anywhere.</p>
+                            <span class="tech-pill">Paper Registers / Basic Swipe</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-node">
+                        <div class="node-icon-wrapper">2</div>
+                        <div class="node-content">
+                            <h3>Scattered Operational Tracking</h3>
+                            <p>Leave requests are routed via physical papers or emails. Task assignments are spread over verbal requests or messy WhatsApp chains. Issues are tracked on isolated chat lines.</p>
+                            <span class="tech-pill">Physical Mails / Chat Channels</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-node">
+                        <div class="node-icon-wrapper">3</div>
+                        <div class="node-content">
+                            <h3>Untraceable Data Modifications</h3>
+                            <p>Managers or database operators update crucial profiles, salaries, or roles directly in relational models or active spreadsheets. Legacy states are immediately overwritten.</p>
+                            <span class="tech-pill">Direct Database / Excel Overwrites</span>
+                        </div>
+                    </div>
+
+                    <div class="flow-node">
+                        <div class="node-icon-wrapper">4</div>
+                        <div class="node-content">
+                            <h3>Manual Report Compilation</h3>
+                            <p>Administrative staff spends hours manually filtering rows, compiling disjointed logs, and correcting typings in Excel sheets to output basic compliance audits.</p>
+                            <span class="tech-pill">Excel Copy-Paste Compiling</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Info Panel Card -->
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <h2>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-danger)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            The Vulnerable Ledger
+                        </h2>
+                        <p>Traditional employee management structures depend heavily on manual compliance and scattered tools. These systems are highly susceptible to human error, deliberate manipulation, and massive administrative delays.</p>
+                    </div>
+
+                    <div class="metric-grid">
+                        <div class="metric-box">
+                            <div class="metric-val">100%</div>
+                            <div class="metric-lbl">Proxy Vulnerability</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-val">Hours</div>
+                            <div class="metric-lbl">Report Compilation</div>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.85rem; color: var(--color-text-muted); border-top: 1px solid var(--border-glow); padding-top: 20px; line-height: 1.5;">
+                        <strong>Key Impact:</strong> Organizations lose estimated hours and revenue due to inaccurate records, direct proxy swiping, and massive administrative friction.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PANEL 2: AEGISCORE -->
+            <div class="panel aegiscore-panel" id="panelAegisCore">
+                <!-- Left: Flow Nodes -->
+                <div class="flow-container">
+                    <div class="flow-node">
+                        <div class="node-icon-wrapper">1</div>
+                        <div class="node-content">
+                            <h3>Verified Geofenced GPS Check-In</h3>
+                            <p>HTML5 Geolocation captures coordinates on checkout/check-in. Server-side validation applies the mathematical Haversine formula, blocking requests outside a strictly defined 500m radius.</p>
+                            <span class="tech-pill">Haversine Validation / GPS Coordinates</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-node">
+                        <div class="node-icon-wrapper">2</div>
+                        <div class="node-content">
+                            <h3>Centralized Core Operations Hub</h3>
+                            <p>Dynamic dashboards bring tasks tracking, leave balance reviews, support helpdesk ticketing, and real-time announcements into a single secure Spring MVC container.</p>
+                            <span class="tech-pill">Spring Boot 3.4.5 / Dynamic Dashboard</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-node">
+                        <div class="node-icon-wrapper">3</div>
+                        <div class="node-content">
+                            <h3>Automated Compliance Auditing</h3>
+                            <p>Spring Data Envers captures entity updates seamlessly. Saves sequential version snapshots directly in secure matching history tables (suffix `_AUD`), ensuring absolute forensics.</p>
+                            <span class="tech-pill">Hibernate Envers / Version Logging</span>
+                        </div>
+                    </div>
+
+                    <div class="flow-node">
+                        <div class="node-icon-wrapper">4</div>
+                        <div class="node-content">
+                            <h3>One-Click Automated Exports</h3>
+                            <p>Apache POI (XSSF) streams database records directly into professional formatted Excel sheets on the fly. Background mailer dispatches temporary credentials instantly.</p>
+                            <span class="tech-pill">Apache POI / Spring Mailer Engine</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Info Panel Card with Interactive Simulator -->
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <h2>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-success)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            Secure Enterprise Hub
+                        </h2>
+                        <p>AegisCore combines verified mathematical coordinates validation, automated entity auditing, and dynamic reports generation inside a strictly insulated Role-Based Access Control framework.</p>
+                    </div>
+
+                    <!-- Geofence simulator widget -->
+                    <div class="geofence-widget">
+                        <div class="geofence-header">
+                            <div class="geofence-title">
+                                <span class="pulse-indicator"></span>
+                                Geofence Simulator (500m Limit)
+                            </div>
+                            <div class="status-badge-sim success" id="simStatus">Approved</div>
+                        </div>
+
+                        <div class="map-simulator">
+                            <div class="sim-radius" id="simRadius"></div>
+                            <div class="sim-office">
+                                <svg width="8" height="8" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            </div>
+                            <div class="sim-user" id="simUser" style="top: 50%; left: 50%;"></div>
+                        </div>
+
+                        <div class="slider-control">
+                            <span>
+                                <span>Employee Distance: <strong id="distanceText">15m</strong></span>
+                                <span>Max Limit: <strong>500m</strong></span>
+                            </span>
+                            <input type="range" class="range-slider" id="distanceRange" min="0" max="1000" value="15" oninput="updateSimulator(this.value)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Comparison Table Matrix -->
+        <div class="matrix-section">
+            <h2>Detailed Operational Matrix</h2>
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%">Workflow Metric</th>
+                        <th style="width: 37%">Traditional Workflow</th>
+                        <th style="width: 38%">AegisCore Workflow</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Attendance Method</strong></td>
+                        <td>
+                            <span class="cross-icon">✕</span> Self-declared, swiped card, or paper register logs. Prone to time theft and proxy entries.
+                        </td>
+                        <td>
+                            <span class="check-icon">✓</span> Browser GPS coordinate acquisition + Haversine formula verification. Denied if outside 500m.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Administrative Security</strong></td>
+                        <td>
+                            <span class="cross-icon">✕</span> Direct cell adjustments in spreadsheets or unprotected DB operations. Zero role isolation.
+                        </td>
+                        <td>
+                            <span class="check-icon">✓</span> Unified Spring Security RBAC. Multi-role customized dashboard routers.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Auditing & Records History</strong></td>
+                        <td>
+                            <span class="cross-icon">✕</span> Direct overwriting of parameters (salary, department). Previous historical records lost forever.
+                        </td>
+                        <td>
+                            <span class="check-icon">✓</span> Automated database table version logging using Hibernate Envers (`_AUD` mirroring tables).
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operations Orchestration</strong></td>
+                        <td>
+                            <span class="cross-icon">✕</span> Fragmented. Tasks on WhatsApp, leaves on emails, support on verbal chats. Missed deadlines.
+                        </td>
+                        <td>
+                            <span class="check-icon">✓</span> Cohesive and single-workspace interface. Task assignments, ticketing, and leave requests integrated.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reports Generation</strong></td>
+                        <td>
+                            <span class="cross-icon">✕</span> Manual Excel cell copy-paste aggregation, taking hours, high typing error vulnerability.
+                        </td>
+                        <td>
+                            <span class="check-icon">✓</span> Dynamic compilation into professionally formatted binary spreadsheets using Apache POI.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>AegisCore Employee & Operations Management System &copy; 2026. Built with Spring Boot 3.4.5 & Java 25.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">Designed for academic evaluation and enterprise presentation workflows. <a href="AegisCore_Project_Report.md">Read Project Report</a></p>
+        </footer>
+
+    </div>
+
+    <!-- Scripting for UI controls -->
+    <script>
+        function switchMode(mode) {
+            const btnTraditional = document.getElementById('btnTraditional');
+            const btnAegisCore = document.getElementById('btnAegisCore');
+            const slider = document.getElementById('selectorSlider');
+            const panelTraditional = document.getElementById('panelTraditional');
+            const panelAegisCore = document.getElementById('panelAegisCore');
+
+            if (mode === 'traditional') {
+                btnTraditional.classList.add('active');
+                btnAegisCore.classList.remove('active');
+                
+                slider.className = 'selector-slider traditional';
+                
+                panelTraditional.classList.add('active');
+                panelAegisCore.classList.remove('active');
+            } else {
+                btnTraditional.classList.remove('active');
+                btnAegisCore.classList.add('active');
+                
+                slider.className = 'selector-slider aegiscore';
+                
+                panelTraditional.classList.remove('active');
+                panelAegisCore.classList.add('active');
+                
+                // Trigger a nice little simulator move on activation
+                setTimeout(() => {
+                    updateSimulator(document.getElementById('distanceRange').value);
+                }, 100);
+            }
+        }
+
+        // Geofence Map Simulator Logic
+        function updateSimulator(val) {
+            const distance = parseInt(val);
+            const simUser = document.getElementById('simUser');
+            const simStatus = document.getElementById('simStatus');
+            const distanceText = document.getElementById('distanceText');
+            
+            distanceText.innerText = distance + 'm';
+            
+            // Map simulator offsets (Office is at center: top 50%, left 50%)
+            // Scale distance (0 to 1000m) to map screen offsets
+            // At 0m distance: offsets are exactly 50%, 50%
+            // At 1000m distance: let's move it to 10% or 90%
+            const maxOffsetPixels = 40; // max shift in pixels
+            const shiftFraction = distance / 1000;
+            
+            // Angle of employee relative to center (just standard constant angle for nice diagonal movement)
+            const angle = Math.PI / 4; // 45 degrees
+            
+            const dx = Math.cos(angle) * shiftFraction * maxOffsetPixels;
+            const dy = Math.sin(angle) * shiftFraction * maxOffsetPixels;
+            
+            // Apply offsets relative to center
+            simUser.style.transform = `translate(${dx}px, ${dy}px)`;
+            
+            if (distance <= 500) {
+                simStatus.innerText = "Approved";
+                simStatus.className = "status-badge-sim success";
+                document.getElementById('simRadius').style.borderColor = "var(--secondary)";
+            } else {
+                simStatus.innerText = "Rejected";
+                simStatus.className = "status-badge-sim fail";
+                document.getElementById('simRadius').style.borderColor = "var(--accent-danger)";
+            }
+        }
+        
+        // Initialize simulator
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSimulator(15);
+        });
+    </script>
+</body>
+</html>
